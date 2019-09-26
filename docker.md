@@ -1,4 +1,3 @@
-Welcome to the projects wiki!
 https://github.com/eswaribala/rpsboa_sep_19.git
 my git repo :
 https://github.com/rtripathi86/openshifttest
