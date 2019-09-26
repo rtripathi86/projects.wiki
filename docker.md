@@ -1,5 +1,7 @@
 https://github.com/eswaribala/rpsboa_sep_19.git
+
 my git repo :
+
 https://github.com/rtripathi86/openshifttest
 
 --Server
@@ -7,27 +9,38 @@ mongod --dbpath="<filepath>"
 
 --client
 mongo
+
 show dbs
 
 API Gateway:
 apigee
 
 Zuul-- Spring Boot Gate way
+
 Eureka -- Service Registration and Discovery
 
 Kubernates
+
 docker
+
 openshift
+
 zitter
 
 Note: Kafka, MQ,AZZure
 
 #docker commands
+
 >docker -machine url
+
 >docker images
+
 >docker container ls -a
+
 >docker logs <containerid>
+
 >docker-machine url
+
 tcp://192.168.99.100:2376
 
 docker:
@@ -36,14 +49,19 @@ docker:
 mvn clean install -DskipTests
 
 #mysql container
-#docker run --name boa-mysql -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=boamumbaidb -e MYSQL_USER=demo_user -e MYSQL_PASSWORD=demo_pass -d mysql
 
-docker run --name boa-mysql -e MYSQL_ROOT_PASSWORD=rootpwd -e MYSQL_DATABASE=boamumbaidb -e MYSQL_USER=demo_user -e MYSQL_PASSWORD=demo_pass -d mysql
+#docker run --name boa-mysql -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=boamumbaidb -e MYSQL_USER=demo_user -e 
+MYSQL_PASSWORD=demo_pass -d mysql
+
+docker run --name boa-mysql -e MYSQL_ROOT_PASSWORD=rootpwd -e MYSQL_DATABASE=boamumbaidb -e MYSQL_USER=demo_user -e 
+MYSQL_PASSWORD=demo_pass -d mysql
 
 #execute mysql container
+
 docker exec -it boa-mysql mysql -u demo_user -p
 
 ##Copy docker file in project and then run below command in project root directory to generate image:
+
 docker build -f dockerfile -t kycmumbai-app-image .
 
 #Execute image as app
@@ -57,10 +75,13 @@ docker-compose up
 
 
 docker hub:
+
 docker tag kycmumbai-app-image:latest rtripathi86/kycapplication:v2
+
 docker push rtripathi86/kycapplication:v2
 
 docker tag ${imagename}:${tagname} <docker hub repo>:<vesrion>
+
 docker push <docker hub repo>:${tagname}
 
 
@@ -72,11 +93,16 @@ Do all the above steps via openshift:
 
 1)create account in open shift and creat a instance there
 
-2)down load OC installer and set the path ..> then execute from copy login command openshift:::::  oc login --token=HFwHXaGfJ6GwvggYEjlvrskGYGRXydOxtaPP6-C5ObA --server=https://api.us-west-1.starter.openshift-online.com:6443
+2)down load OC installer and set the path ..> then execute from copy login command openshift:::::  oc login --
+token=HFwHXaGfJ6GwvggYEjlvrskGYGRXydOxtaPP6-C5ObA --server=https://api.us-west-1.starter.openshift-online.com:6443
 
 3)Run below command
+
 oc getpods
-oc new-app -e MYSQL_USER=demo_user -e MYSQL_PASSWORD=demo_pass -e MYSQL_DATABASE=boamumbaidb -e MYSQL_ROOT_PASSWORD=rootpwd mysql --name=boa-mysql 
+
+oc new-app -e MYSQL_USER=demo_user -e MYSQL_PASSWORD=demo_pass -e MYSQL_DATABASE=boamumbaidb -e 
+
+MYSQL_ROOT_PASSWORD=rootpwd mysql --name=boa-mysql 
 
 4)Upload the code on git SRC and pom.xml file and copy the path
 
